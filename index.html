@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>培養基本資訊檢索技能與網路使用素養｜圖書館與網路快速學習指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Pink Handbook Adaptation — Zero Blue) */
+      --background: #fff9fb;
+      --surface-container-low: #fdf1f6;
+      --surface-container: #fce4ee;
+      --surface-container-high: #f7d2e2;
+
+      /* Ink (Deep rose-plum & berry tones for high contrast, zero blue) */
+      --on-surface: #2d111e;
+      --on-surface-variant: #6b3b52;
+
+      /* Rules */
+      --outline: #3d1829;
+      --outline-variant: #e5bfd0;
+
+      /* Accents (Pink palette) */
+      --primary: #ad1457;
+      --on-primary: #ffffff;
+      --primary-container: #fbd5e5;
+      --on-primary-container: #6b0835;
+      --secondary: #881349;
+      --tertiary: #c9186b;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+
+      /* Data series (Pink / Rose / Amber — Zero Blue) */
+      --data-1: #c9186b;
+      --data-2: #d97706;
+      --data-3: #881349;
+      --data-4: #e11d48;
+      --data-context: #e8c7d5;
+
+      /* Focus */
+      --focus-yellow: #ffdd00;
+      --focus: #ad1457;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Public Sans', sans-serif;
+
+      /* Shape (Handbook square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #630830;
+      --button-ground-secondary: 0 2px 0 #c99fb2;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 900;
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 700; color: var(--primary); }
+    .prose-lead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      line-height: 1.6;
+      margin-bottom: var(--space-lg);
+    }
+    .caption-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .pink-highlight {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Links & Focus */
+    a {
+      color: var(--tertiary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      color: var(--primary);
+      text-decoration-thickness: 3px;
+    }
+    a:visited { color: var(--secondary); }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Treatment 1: Top Index Header & Square Step Badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .step-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline-variant);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Quick Jump Navigation Strip */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+    .jump-nav-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xs);
+      font-size: 0.95rem;
+    }
+
+    /* Treatment 2: Inset Pink Rule & Key Figures */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--white {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .key-figures-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .key-figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure-value {
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Treatment 3: Grounded Action Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--secondary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--active-filter {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      border: 1px solid var(--primary);
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Sections */
+    .handbook-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Section 1: Library Resource Explorer & Checklist */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .resource-card {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .resource-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .resource-title {
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+    .resource-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+    .resource-meta {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .resource-items {
+      margin: 0;
+      padding-left: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .resource-items li { margin-bottom: var(--space-xs); }
+
+    /* Scavenger Checklist */
+    .checklist-panel {
+      background: var(--surface-container-low);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.is-checked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .check-item.is-checked .check-item-label {
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Section 2: Classification & Topic Analysis */
+    .classifier-wrapper { container-type: inline-size; }
+    .classifier-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+    }
+    @container (max-width: 680px) {
+      .classifier-box { grid-template-columns: 1fr; }
+    }
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fn-btn {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .fn-btn:hover { background: var(--surface-container); }
+    .fn-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .fn-detail-card {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .compare-dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-pane {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-top: 3px solid var(--tertiary);
+    }
+    .compare-pane-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 3: Search Engine Lab */
+    .lab-container {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-controls {
+      display: grid;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .search-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .handbook-input, .handbook-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .handbook-input {
+      flex: 1 1 240px;
+    }
+    .handbook-select {
+      padding-right: var(--space-xl);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .results-feed {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sim-result {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+    }
+    .sim-result--noise {
+      border-left-color: var(--outline-variant);
+      opacity: 0.88;
+    }
+    .sim-url {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      word-break: break-all;
+    }
+    .sim-title {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .sim-snippet {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chart-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      min-height: 240px;
+    }
+
+    /* Keyword Assembly Practice */
+    .practice-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .practice-card {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Tables (Handbook ruled style) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.handbook-table th {
+      font-weight: 800;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+    table.handbook-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.handbook-table tr.highlight-row td {
+      background: var(--surface-container-low);
+    }
+
+    /* Section 4: Literacy Quiz */
+    .quiz-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover { background: var(--surface-container); }
+    .quiz-option-btn.is-selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-option-btn.is-selected-wrong {
+      background: var(--surface-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    /* SVG diagrams (pure token colors) */
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Footer */
+    .handbook-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .key-figures-grid,
+      .split-layout,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-heading-row {
+        gap: var(--space-sm);
+      }
+      .step-badge {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header -->
+    <header class="index-header" aria-label="手冊導覽資訊">
+      <span>圖書館與網路素養實用手冊｜圖書利用 × 資訊檢索</span>
+      <span class="status-tag" id="global-progress-tag">學習進度：準備開始</span>
+    </header>
+
+    <!-- Hero Block -->
+    <section aria-labelledby="main-title">
+      <h1 id="main-title">培養基本資訊檢索技能與網路使用素養</h1>
+      <p class="prose-lead">
+        找資料不能只靠運氣！這份快速指南專為<span class="pink-highlight">圖書館讀者與一般民眾</span>設計，帶你從「認識圖書館六大多元資源」、「看懂分類檢索邏輯」，一路掌握「精準關鍵字與篩選工具」，並建立「版權與網路安全素養」。
+      </p>
+
+      <nav class="jump-nav" aria-label="快速跳轉章節">
+        <span class="jump-nav-label">快速跳轉：</span>
+        <a class="jump-link" href="#sec-1">01 認識館藏資源</a>
+        <a class="jump-link" href="#sec-2">02 看懂分類檢索</a>
+        <a class="jump-link" href="#sec-3">03 精準搜尋演練</a>
+        <a class="jump-link" href="#sec-4">04 網路素養自檢</a>
+      </nav>
+
+      <div class="key-figures-grid" aria-label="核心學習目標摘要">
+        <div class="inset">
+          <div class="key-figure-label">單元目標 01｜資源廣度</div>
+          <div class="key-figure-value">6 大類圖書館媒體</div>
+          <p class="key-figure-desc">除了書本，還有電子資源、AR/VR、視聽光碟、桌遊與立體教具。</p>
+        </div>
+        <div class="inset">
+          <div class="key-figure-label">單元目標 02｜檢索精準度</div>
+          <div class="key-figure-value">3 招搜尋關鍵技巧</div>
+          <p class="key-figure-desc">單一詞探索、多詞空格收斂，再搭配「工具」篩選時效與版權。</p>
+        </div>
+        <div class="inset">
+          <div class="key-figure-label">單元目標 03｜網路素養</div>
+          <div class="key-figure-value">4 項查核好習慣</div>
+          <p class="key-figure-desc">查來源、看日期、選授權圖片，並在公用載具上保護個人安全。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: Library Media Resources -->
+    <section id="sec-1" class="handbook-section" aria-labelledby="sec-1-title">
+      <div class="step-heading-row">
+        <span class="step-badge" aria-hidden="true">01</span>
+        <div>
+          <h2 id="sec-1-title">圖書館只有書嗎？先認清六大類多元媒體與空間服務</h2>
+          <p class="caption-text">現代圖書館不只是安靜讀紙本書的地方，更針對兒童、外語學習者、親子、銀髮與身障讀者規劃了豐富資源。</p>
+        </div>
+      </div>
+
+      <p>
+        當你需要找資料、學外語或帶家人共學時，先知道圖書館有哪些「寶藏工具」，能讓你事半功倍。點選下方分類按鈕，快速查看各類館藏的內容與適用情境：
+      </p>
+
+      <div class="button-row" role="group" aria-label="篩選圖書館媒體資源類別">
+        <button type="button" class="button button--active-filter" id="filter-all" onclick="filterResources('all')">全部六大類 (6)</button>
+        <button type="button" class="button button--secondary" id="filter-space" onclick="filterResources('space')">空間設備</button>
+        <button type="button" class="button button--secondary" id="filter-print" onclick="filterResources('print')">紙本資源</button>
+        <button type="button" class="button button--secondary" id="filter-digital" onclick="filterResources('digital')">電子資源</button>
+        <button type="button" class="button button--secondary" id="filter-av" onclick="filterResources('av')">視聽媒體</button>
+        <button type="button" class="button button--secondary" id="filter-3d" onclick="filterResources('3d')">立體資源</button>
+        <button type="button" class="button button--secondary" id="filter-still" onclick="filterResources('still')">靜畫資料</button>
+      </div>
+
+      <div class="card-grid" id="resource-cards-grid" aria-live="polite"></div>
+
+      <!-- Interactive Library Scavenger Checklist -->
+      <div class="checklist-panel">
+        <div class="checklist-header">
+          <div>
+            <h3>館藏探索打卡清單：到圖書館找找看這些資源</h3>
+            <p class="caption-text">下次走進學校或公共圖書館時，試著依照清單觀察它們的陳列位置與使用方式（勾選進度會自動保留）。</p>
+          </div>
+          <span class="status-tag" id="checklist-counter">已找到 0 / 12 項</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-progress-bar"></div>
+        </div>
+        <div class="checklist-grid" id="scavenger-checklist"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Subject Analysis & Classification -->
+    <section id="sec-2" class="handbook-section" aria-labelledby="sec-2-title">
+      <div class="step-heading-row">
+        <span class="step-badge" aria-hidden="true">02</span>
+        <div>
+          <h2 id="sec-2-title">為何館藏與網路目錄好找？掌握「主題分析」與「分類法」五大功用</h2>
+          <p class="caption-text">分類的核心精神是「同其所同、異其所異」——把相同主題的資料聚集在一起，不同主題分開排列。</p>
+        </div>
+      </div>
+
+      <p>
+        無論是圖書館架上的索書號，還是網站的分類目錄，背後都依賴<strong>主題分析</strong>：先辨識作品的知識內容，再賦予數字符號（例如《中文圖書分類法》的分類號）與語言詞彙（例如《中文主題詞表》的標題詞）。點選下方五項功能，了解分類系統如何在實體書架與數位網路中協助你快速找資料：
+      </p>
+
+      <div class="classifier-wrapper">
+        <div class="classifier-box">
+          <div>
+            <div class="key-figure-label">點選分類法在檢索中的五大功用</div>
+            <div class="step-list" id="classifier-fn-list"></div>
+          </div>
+          <div class="fn-detail-card" id="classifier-fn-detail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="inset">
+        <h3>生活實例：從大類一路縮小到你要的資料</h3>
+        <p class="caption-text">當你想查「淡水古蹟」卻不知道書在哪裡時，主題層級就像路標一樣一步步引導你：</p>
+        <svg class="svg-schematic" viewBox="0 0 760 150" role="img" aria-label="分類層級縮小示意圖：知識總類到臺灣史地再到淡水古蹟">
+          <rect x="16" y="34" width="152" height="76" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+          <text x="92" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">層級一：學科領域</text>
+          <text x="92" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="var(--primary)">史地類（中圖法 600–700）</text>
+
+          <line x1="168" y1="72" x2="204" y2="72" stroke="var(--primary)" stroke-width="3"></line>
+          <polygon points="204,66 216,72 204,78" fill="var(--primary)"></polygon>
+
+          <rect x="218" y="34" width="156" height="76" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"></rect>
+          <text x="296" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">層級二：區域主題</text>
+          <text x="296" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="var(--primary)">臺灣歷史與地方志</text>
+
+          <line x1="374" y1="72" x2="410" y2="72" stroke="var(--primary)" stroke-width="3"></line>
+          <polygon points="410,66 422,72 410,78" fill="var(--primary)"></polygon>
+
+          <rect x="424" y="34" width="144" height="76" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></rect>
+          <text x="496" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">層級三：具體地點</text>
+          <text x="496" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="var(--on-primary-container)">新北市淡水區</text>
+
+          <line x1="568" y1="72" x2="604" y2="72" stroke="var(--primary)" stroke-width="3"></line>
+          <polygon points="604,66 616,72 604,78" fill="var(--primary)"></polygon>
+
+          <rect x="618" y="34" width="126" height="76" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"></rect>
+          <text x="681" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">精準切割</text>
+          <text x="681" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="var(--on-primary)">淡水古蹟資料</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Search Engine Skills & Interactive Lab -->
+    <section id="sec-3" class="handbook-section" aria-labelledby="sec-3-title">
+      <div class="step-heading-row">
+        <span class="step-badge" aria-hidden="true">03</span>
+        <div>
+          <h2 id="sec-3-title">上網找資料別只打一個詞！三大搜尋技巧實戰演練</h2>
+          <p class="caption-text">搜尋引擎就像「網路搜捕手」，能從龐大網頁中捕抓資訊；但捕抓得準不準，關鍵在於「關鍵字怎麼下」與「是否會用工具篩選」。</p>
+        </div>
+      </div>
+
+      <!-- Search Engine Interface Anatomy Schematic -->
+      <div class="split-layout">
+        <div>
+          <h3>先認識搜尋引擎的五個操作區</h3>
+          <p>
+            以大家最常使用的 Google 搜尋引擎為例，介面簡潔無廣告，主要由五個區塊組成。其中<strong>「好手氣」</strong>會直接把你帶往第一名網站，雖然方便，但容易錯過後面更適合的權威資料，做研究時建議還是用一般搜尋瀏覽多筆結果。
+          </p>
+          <ul class="resource-items">
+            <li><strong>網址輸入欄：</strong>輸入完整網站位址或直接搜尋。</li>
+            <li><strong>關鍵字欄：</strong>填入主題詞彙，多個詞彙之間記得<strong>空一格</strong>。</li>
+            <li><strong>搜尋按鈕：</strong>送出條件並顯示多筆結果清單與總數。</li>
+            <li><strong>好手氣：</strong>略過清單，直接開啟排序第一名的網頁。</li>
+            <li><strong>設定與工具選項：</strong>進階限定地區、語言、發佈時間與圖片版權。</li>
+          </ul>
+        </div>
+        <div>
+          <svg class="svg-schematic" viewBox="0 0 440 270" role="img" aria-label="搜尋引擎介面五大操作區示意圖">
+            <!-- Browser Bar -->
+            <rect x="12" y="14" width="416" height="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></rect>
+            <text x="24" y="36" font-size="13" font-weight="700" fill="var(--on-surface-variant)">1. 網址輸入欄：www.google.com</text>
+            <!-- Logo wordmark placeholder -->
+            <text x="220" y="92" text-anchor="middle" font-size="24" font-weight="900" fill="var(--primary)">搜尋引擎介面示意</text>
+            <!-- Keyword input box -->
+            <rect x="40" y="110" width="360" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="2"></rect>
+            <text x="54" y="135" font-size="14" font-weight="700" fill="var(--on-surface)">2. 關鍵字欄：淡水  古蹟（中間空一格）</text>
+            <!-- Search button -->
+            <rect x="86" y="168" width="124" height="36" fill="var(--primary)"></rect>
+            <text x="148" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">3. 搜尋按鈕</text>
+            <!-- Lucky button -->
+            <rect x="226" y="168" width="128" height="36" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+            <text x="290" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">4. 好手氣捷徑</text>
+            <!-- Settings / Tools strip -->
+            <rect x="40" y="220" width="360" height="32" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+            <text x="220" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="var(--tertiary)">5. 設定與「工具」篩選（地區 / 語言 / 時間 / 使用權限）</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Search Precision Simulator -->
+      <div class="lab-container" aria-labelledby="lab-heading">
+        <div class="lab-controls">
+          <div>
+            <h3 id="lab-heading">互動演練室：用「淡水校外教學找古蹟」比較三種搜尋策略</h3>
+            <p class="caption-text">切換下方三種策略，觀察關鍵字與篩選工具如何一步步把雜亂結果收斂為精準資料。</p>
+          </div>
+
+          <div class="button-row" role="group" aria-label="選擇搜尋技巧範例">
+            <button type="button" class="button button--active-filter" id="strat-1" onclick="setSearchStrategy('single')">技巧 1：單一關鍵字（淡水）</button>
+            <button type="button" class="button button--secondary" id="strat-2" onclick="setSearchStrategy('multi')">技巧 2：多個關鍵字（淡水 古蹟）</button>
+            <button type="button" class="button button--secondary" id="strat-3" onclick="setSearchStrategy('tools')">技巧 3：加上「工具」篩選</button>
+          </div>
+
+          <div class="search-input-row">
+            <div class="input-group" style="flex: 1 1 240px;">
+              <label class="field-label" for="sim-query-input">目前搜尋關鍵字</label>
+              <input class="handbook-input" id="sim-query-input" type="text" value="淡水" readonly aria-readonly="true">
+            </div>
+            <div class="input-group">
+              <label class="field-label" for="sim-tool-select">工具篩選模式</label>
+              <select class="handbook-select" id="sim-tool-select" onchange="onToolFilterChange(this.value)">
+                <option value="none">不限時間與版權（預設）</option>
+                <option value="recent">台灣 / 中文 / 過去 1 週（最新活動）</option>
+                <option value="license">圖片搜尋 → 使用權限（可合法利用圖片）</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-hint" id="sim-strategy-note">說明：只輸入單一關鍵字「淡水」，會出現地理位置、交通、美食、景點等各類資訊，適合初步認識但較難直接聚焦古蹟。</div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="results-feed" id="sim-results-feed" aria-live="polite"></div>
+
+          <div class="chart-panel">
+            <div class="key-figure-label">檢索成效對照（說明性示意）</div>
+            <h4 id="chart-panel-title" style="font-size: 1.0625rem; color: var(--primary);">目前狀態：單一關鍵字搜尋</h4>
+            <p class="caption-text" id="chart-panel-caption">結果數量極為龐大，但與「古蹟報告」直接相關的比例偏低。</p>
+            <svg class="svg-schematic" viewBox="0 0 360 175" role="img" aria-label="三種搜尋技巧的結果精準度與雜訊對照長條圖" id="precision-chart-svg">
+              <text x="12" y="24" font-size="12" font-weight="700" fill="var(--on-surface-variant)">主題精準度（目標資料集中度）</text>
+              <!-- Bar 1 -->
+              <text x="12" y="54" font-size="12" font-weight="700" fill="var(--on-surface)">單一詞「淡水」</text>
+              <rect x="120" y="40" width="220" height="18" fill="var(--data-context)"></rect>
+              <rect id="bar-single" x="120" y="40" width="56" height="18" fill="var(--data-1)"></rect>
+              <text x="184" y="54" font-size="12" font-weight="700" fill="var(--on-surface)">廣泛／雜訊多</text>
+              <!-- Bar 2 -->
+              <text x="12" y="96" font-size="12" font-weight="700" fill="var(--on-surface)">多詞「淡水 古蹟」</text>
+              <rect x="120" y="82" width="220" height="18" fill="var(--data-context)"></rect>
+              <rect id="bar-multi" x="120" y="82" width="154" height="18" fill="var(--data-1)"></rect>
+              <text x="280" y="96" font-size="12" font-weight="700" fill="var(--primary)">聚焦主題</text>
+              <!-- Bar 3 -->
+              <text x="12" y="138" font-size="12" font-weight="700" fill="var(--on-surface)">多詞＋工具篩選</text>
+              <rect x="120" y="124" width="220" height="18" fill="var(--data-context)"></rect>
+              <rect id="bar-tools" x="120" y="124" width="208" height="18" fill="var(--data-3)"></rect>
+              <text x="12" y="164" font-size="11" font-weight="600" fill="var(--on-surface-variant)">提示：多個關鍵字之間一定要「空一格」，並善用「工具」篩選時效或授權。</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table: Single vs Multi vs Tools -->
+      <div class="table-wrap">
+        <table class="handbook-table">
+          <caption>不同搜尋方式的差異與適用時機比較</caption>
+          <thead>
+            <tr>
+              <th scope="col">搜尋方式</th>
+              <th scope="col">輸入寫法範例</th>
+              <th scope="col">搜尋結果特徵</th>
+              <th scope="col">最建議的使用時機</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>單一關鍵字搜尋</strong></td>
+              <td>淡水</td>
+              <td>結果極多，涵蓋交通、美食、地理與新聞</td>
+              <td>剛接觸一個陌生名詞，想先廣泛瀏覽概況</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>多個關鍵字搜尋</strong></td>
+              <td>淡水 古蹟（中間空一格）</td>
+              <td>結果大幅收斂，直接對準特定子主題</td>
+              <td>明確知道要找的對象與主題（例如報告、作業）</td>
+            </tr>
+            <tr>
+              <td><strong>工具條件篩選</strong></td>
+              <td>淡水 古蹟 ＋ 過去 1 週／使用權限</td>
+              <td>排除過時訊息與版權不明圖片</td>
+              <td>查詢最新活動檔期，或製作報告需要合法圖片素材</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Hands-on Keyword Assembly Practice -->
+      <div class="practice-grid">
+        <h3>動手練習：為生活中的任務挑選正確關鍵字</h3>
+        <div class="practice-card">
+          <p><strong>情境練習 A：</strong>自然課老師介紹了星座，你想查「獵戶座的神話故事」並做成簡報，該怎麼輸入與篩選最適合？</p>
+          <div class="button-row">
+            <button type="button" class="button button--secondary" onclick="checkPractice('a', 0)">只輸入「星座」</button>
+            <button type="button" class="button button--secondary" onclick="checkPractice('a', 1)">輸入「獵戶座 故事」，找圖時再用工具篩選使用權限</button>
+            <button type="button" class="button button--secondary" onclick="checkPractice('a', 2)">輸入「獵戶座故事不空格」並按好手氣</button>
+          </div>
+          <div class="feedback-box" id="practice-fb-a" aria-live="polite"></div>
+        </div>
+
+        <div class="practice-card">
+          <p><strong>情境練習 B：</strong>你在公園拍到一隻沒看過的鳥，想知道「這是哪一種鳥？」，但不知道牠的名字，該怎麼做？</p>
+          <div class="button-row">
+            <button type="button" class="button button--secondary" onclick="checkPractice('b', 0)">用「以圖找圖」上傳照片比對特徵，再查圖書館鳥類圖鑑確認</button>
+            <button type="button" class="button button--secondary" onclick="checkPractice('b', 1)">輸入「公園 鳥」瀏覽幾十萬張照片</button>
+            <button type="button" class="button button--secondary" onclick="checkPractice('b', 2)">直接猜一個名字搜尋</button>
+          </div>
+          <div class="feedback-box" id="practice-fb-b" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: Internet Literacy & Quick Quiz -->
+    <section id="sec-4" class="handbook-section" aria-labelledby="sec-4-title">
+      <div class="step-heading-row">
+        <span class="step-badge" aria-hidden="true">04</span>
+        <div>
+          <h2 id="sec-4-title">查得到更要會判斷：培養網路使用素養的四大習慣</h2>
+          <p class="caption-text">搜尋引擎能快速抓出大量資訊，但資料是否合法、過時、安全，仍需要讀者自己把關。</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="resource-card">
+          <div class="resource-card-header">
+            <span class="resource-title">1. 版權意識與合法引用</span>
+            <span class="resource-tag">使用權限</span>
+          </div>
+          <p>網路上的照片多半受著作權保護。做簡報或報告需要圖片時，務必點選搜尋引擎的「工具 → 使用權限」篩選可合法利用的圖檔，並養成註明圖片來源的習慣。</p>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-card-header">
+            <span class="resource-title">2. 檢視發佈日期與時效</span>
+            <span class="resource-tag">時間篩選</span>
+          </div>
+          <p>搜尋展覽、活動或法規時，別直接看舊文章！利用「工具 → 不限時間」改選「過去 1 週」或「過去 1 年」，確保取得最新且有效的資訊。</p>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-card-header">
+            <span class="resource-title">3. 多方比對與善用館藏</span>
+            <span class="resource-tag">交叉查證</span>
+          </div>
+          <p>不要只看「好手氣」跳轉的第一筆網頁。遇到學習或生活重要疑問，可搭配圖書館提供的電子資料庫、期刊報紙或紙本專書相互印證，提升資料可信度。</p>
+        </article>
+
+        <article class="resource-card">
+          <div class="resource-card-header">
+            <span class="resource-title">4. 資料安全與公用載具守則</span>
+            <span class="resource-tag">隱私保護</span>
+          </div>
+          <p>搜尋引擎雖便利，但使用時仍須注意資料安全性與系統資源消耗。在圖書館數位閱讀區使用公用電腦或平板後，務必登出個人帳號、勿隨意下載不明檔案。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Literacy Quick Quiz -->
+      <div class="quiz-panel">
+        <div class="checklist-header">
+          <div>
+            <h3>隨堂自我檢核：四個情境測出你的檢索與網路素養</h3>
+            <p class="caption-text">點選你認為最合適的做法，系統會立即告訴你原因，並自動保存你的練習紀錄。</p>
+          </div>
+          <div class="button-row">
+            <span class="status-tag" id="quiz-score-tag">目前得分：0 / 4</span>
+            <button type="button" class="button button--secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">重設學習進度</button>
+          </div>
+        </div>
+        <div id="quiz-container" class="quiz-panel"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="handbook-footer">
+      <div><strong>資料來源與學習依據：</strong></div>
+      <div>
+        本學習網頁內容整理自教育部增置國小圖書教師輔導與教育訓練計畫《圖2-2-1 認識圖書館提供的媒體資源與服務》、《圖2-2-2 善用基本的資訊檢索技能》，以及圖書資訊利用教育《主題分析與中文圖書分類法》、《分類法在網路環境的應用》教學講義。
+      </div>
+      <div>設計對象：公共與學校圖書館讀者、親子家庭與一般自學民眾。</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const RESOURCE_DATA = [
+      {
+        id: `space`,
+        cat: `space`,
+        title: `空間設備`,
+        tag: `親民服務場域`,
+        audience: `所有年齡層讀者、討論小組與親子`,
+        items: [
+          `數位閱讀區：提供電腦、平板等載具進行數位查詢與閱讀`,
+          `主題書展區與新書區：快速掌握新書上架與推薦書訊`,
+          `閱讀角與討論室：多元風格閱讀座位及小組共學空間`,
+          `展演區與公佈欄：說故事、演戲、作家有約與最新活動公告`
+        ]
+      },
+      {
+        id: `print`,
+        cat: `print`,
+        title: `紙本資源`,
+        tag: `深度與即時閱讀`,
+        audience: `喜愛翻閱手感與查證權威內容的民眾`,
+        items: [
+          `各類圖書：涵蓋文學、史地、科普等豐富館藏滿足閱讀慾望`,
+          `期刊與雜誌：收錄各領域定期更新的專題研究與生活資訊`,
+          `各類報紙：提供每日時事新聞與地方最新訊息`
+        ]
+      },
+      {
+        id: `digital`,
+        cat: `digital`,
+        title: `電子資源`,
+        tag: `數位連線與實境`,
+        audience: `遠端查詢者、專題報告撰寫者與喜愛互動學習者`,
+        items: [
+          `電子書與電子報紙：透過電腦及網路連線隨時查詢閱讀`,
+          `電子資料庫：可依主題或關鍵字快速檢索專業文獻`,
+          `AR 擴增實境與 VR 虛擬實境：結合書籍與 App 進入逼真立體閱讀世界`
+        ]
+      },
+      {
+        id: `av`,
+        cat: `av`,
+        title: `視聽媒體`,
+        tag: `聲音與影像閱讀`,
+        audience: `年紀較小識字量不足者、外語學習者`,
+        items: [
+          `CD 有聲資料：提供聽覺閱讀、朗讀故事與外語聽力練習`,
+          `VCD 與 DVD 影音光碟：以影像與聲音輔助理解各類知識教材`,
+          `語言學習教材：協助從聽說開始自然累積外語能力`
+        ]
+      },
+      {
+        id: `3d`,
+        cat: `3d`,
+        title: `立體資源`,
+        tag: `觸摸與遊戲共學`,
+        audience: `親子家庭、銀髮族、身障與多重障礙者`,
+        items: [
+          `平面與立體地圖、地圖集、地球儀：建立空間與地理概念`,
+          `標本與立體模型：透過實體觀察深化自然科學認識`,
+          `桌遊與玩具：融入遊戲概念，讓親子、銀髮與多元障礙者同樂學習`
+        ]
+      },
+      {
+        id: `still`,
+        cat: `still`,
+        title: `靜畫資料`,
+        tag: `非放映型圖像`,
+        audience: `視覺學習者、教師備課與兒童識字練習`,
+        items: [
+          `圖畫、照片、圖片與圖表：不需投影設備即可直接觀看的視覺資料`,
+          `教學掛圖與海報：適合張貼導覽、主題展示與重點記憶`,
+          `閃示卡（Flashcards）：方便快速翻閱練習字詞、圖像與分類概念`
+        ]
+      }
+    ];
+
+    const SCAVENGER_ITEMS = [
+      { id: `scav_globe`, label: `地球儀` },
+      { id: `scav_map`, label: `平面或立體地圖` },
+      { id: `scav_books`, label: `書籍、報章、雜誌` },
+      { id: `scav_chart`, label: `教學掛圖或海報` },
+      { id: `scav_game`, label: `玩具或桌遊區` },
+      { id: `scav_card`, label: `閃示卡` },
+      { id: `scav_db`, label: `電子資料庫查詢台` },
+      { id: `scav_tablet`, label: `數位閱讀區平板電腦` },
+      { id: `scav_av`, label: `CD / DVD / VCD 視聽區` },
+      { id: `scav_arvr`, label: `AR / VR 互動書籍或設備` },
+      { id: `scav_new`, label: `主題書展區與新書區` },
+      { id: `scav_model`, label: `立體模型或標本` }
+    ];
+
+    const CLASSIFIER_FNS = [
+      {
+        id: `loc`,
+        name: `1. 位置（Location）`,
+        summary: `利用分類號或主題類別，直接定位資源所在的實體書架或數位區域。`,
+        libraryUse: `看懂書背上的分類號（例如史地類 600–700），就能直接走到對應書架找到那本書。`,
+        webUse: `在數位環境中不再對應實體書架，而是轉換成網站選單路徑或館藏檢索系統中的主題分類標籤。`
+      },
+      {
+        id: `browse`,
+        name: `2. 瀏覽（Browsing）`,
+        summary: `在同一類別中同時看到鄰近與類似的主題資源，幫助觸類旁通。`,
+        libraryUse: `站在「臺灣史地」書架旁，能順便發現相鄰的淡水地方志與其他古蹟專書。`,
+        webUse: `館藏目錄或電子資源若依分類號順序排列，讀者就能在同一畫面瀏覽相關主題的推薦書單。`
+      },
+      {
+        id: `hier`,
+        name: `3. 層級移動（Hierarchical Movement）`,
+        summary: `在「大類 → 中類 → 小類」的樹狀結構中上下移動，自由放寬或縮小範圍。`,
+        libraryUse: `從「史地類」往下找「臺灣史地」，再細分到「北臺灣地方史」；資料太少時也可往上一層退回。`,
+        webUse: `透過網站提供的分類表與麵包屑導覽，檢索者可清楚掌握目前在知識架構中的哪一層級。`
+      },
+      {
+        id: `ret`,
+        name: `4. 檢索（Retrieval）`,
+        summary: `直接輸入分類號或主題詞彙，精準調出符合特定知識內容的文獻。`,
+        libraryUse: `在圖書館線上公用目錄（OPAC）輸入「淡水 古蹟」或指定主題標題詞直接查詢。`,
+        webUse: `利用「中文主題詞表」等規範詞彙或分類號查尋，能避免因同義詞不同而漏掉重要資料。`
+      },
+      {
+        id: `idpart`,
+        name: `5. 辨識與切割（Identification & Limiting）`,
+        summary: `看清資源歸屬的主題意義，並搭配邏輯條件把龐雜結果切割縮小。`,
+        libraryUse: `看到標題說明就知道這本書屬於歷史考據還是旅遊導覽，不會借錯書。`,
+        webUse: `利用分類類別或布林邏輯（AND／OR／限定條件）切割檢索集，迅速排除無關主題的網頁。`
+      }
+    ];
+
+    const SEARCH_STRATEGIES = {
+      single: {
+        query: `淡水`,
+        tool: `none`,
+        note: `說明：只輸入單一關鍵字「淡水」，會出現地理位置、交通、美食、景點等各類資訊，適合初步認識但較難直接聚焦古蹟。`,
+        chartTitle: `目前狀態：單一關鍵字搜尋`,
+        chartCaption: `結果數量極為龐大，但與「古蹟報告」直接相關的比例偏低。`,
+        results: [
+          {
+            url: `travel.example.tw / tamsui-food-guide`,
+            title: `淡水老街必吃美食與伴手禮懶人包`,
+            snippet: `整理阿給、魚丸湯、鐵蛋等在地美食與假日捷運交通動線資訊…`,
+            noise: true
+          },
+          {
+            url: `weather.example.tw / ntpc-tamsui`,
+            title: `新北市淡水區一週天氣預報與潮汐表`,
+            snippet: `即時氣溫、降雨機率與淡水河口風速觀測資料…`,
+            noise: true
+          },
+          {
+            url: `tamsui.example.gov.tw / historic-sites`,
+            title: `淡水古蹟園區介紹｜紅毛城、小白宮與滬尾礮臺`,
+            snippet: `淡水具備豐富歷史建築與國定古蹟群，提供校外教學導覽預約…`,
+            noise: false
+          }
+        ]
+      },
+      multi: {
+        query: `淡水 古蹟`,
+        tool: `none`,
+        note: `說明：輸入兩組以上關鍵字，且兩個字詞中間空一格（「淡水 古蹟」），搜尋引擎會優先比對同時包含這兩個概念的網頁，結果更精準！`,
+        chartTitle: `目前狀態：多個關鍵字搜尋（中間空一格）`,
+        chartCaption: `美食與天氣雜訊大幅減少，結果集中在淡水歷史古蹟資料。`,
+        results: [
+          {
+            url: `tamsui.example.gov.tw / historic-sites`,
+            title: `新北市立淡水古蹟博物館｜主要古蹟群導覽`,
+            snippet: `完整收錄紅毛城、前清淡水關稅務司官邸（小白宮）、滬尾礮臺等歷史沿革與建築特色…`,
+            noise: false
+          },
+          {
+            url: `heritage.example.org.tw / tamsui-map`,
+            title: `淡水百年史蹟散步路線與校外教學學習單`,
+            snippet: `適合小學三、四年級認識家鄉單元的古蹟巡禮地圖與沿革解說…`,
+            noise: false
+          },
+          {
+            url: `archive.example.edu.tw / tamsui-1998`,
+            title: `（2018 年舊活動）淡水古蹟文化節歷史回顧`,
+            snippet: `注意：此頁為較早年份之活動紀錄，若需近期行程需再搭配「工具」篩選時間。`,
+            noise: true
+          }
+        ]
+      },
+      tools: {
+        query: `淡水 古蹟`,
+        tool: `recent`,
+        note: `說明：點選「工具」後可限定地區（台灣）、語言（中文）與時間（過去 1 週）找最新活動；若切換至圖片搜尋則可篩選「使用權限」找合法圖片！`,
+        chartTitle: `目前狀態：多關鍵字＋「工具」條件篩選`,
+        chartCaption: `同時掌握「主題精準」與「時效／版權合法」雙重保障。`,
+        results: [
+          {
+            url: `tamsui.example.gov.tw / news / this-week`,
+            title: `【過去 1 週最新】淡水古蹟週末親子導覽與展覽時程表`,
+            snippet: `篩選設定：台灣 ／ 繁體中文 ／ 過去 1 週。確認本週開館時間與免費導覽場次…`,
+            noise: false
+          },
+          {
+            url: `commons.example.org / tamsui-fort-cc-by`,
+            title: `【工具→使用權限：創用 CC 授權圖】淡水紅毛城外觀攝影`,
+            snippet: `可合法用於課堂簡報與學習報告之圖片素材（使用時請依授權條款標註拍攝者與來源）。`,
+            noise: false
+          }
+        ]
+      },
+      license: {
+        query: `淡水 古蹟（圖片搜尋）`,
+        tool: `license`,
+        note: `說明：做報告需要抓圖時，請點選「圖片 → 工具 → 使用權限」，只挑選標示可再利用或創用 CC 授權的圖片，尊重原創作者著作權。`,
+        chartTitle: `目前狀態：圖片搜尋＋「使用權限」版權篩選`,
+        chartCaption: `過濾版權不明的商業照片，安全挑出能放進報告裡的合法圖片。`,
+        results: [
+          {
+            url: `openmuseum.example.tw / item / tamsui-01`,
+            title: `【已篩選：創用 CC 授權】清代淡水海關碼頭歷史影像與建築圖`,
+            snippet: `授權狀態：姓名標示—非商業性。適合學生校外教學報告與圖書館導覽海報引用…`,
+            noise: false
+          },
+          {
+            url: `commons.example.org / file / white-house-tamsui`,
+            title: `【已篩選：公眾領域 / 可商用及改作】淡水小白宮長廊建築照`,
+            snippet: `確認授權條件後下載使用，並在簡報末頁列出「圖片來源：開放博物館／創用 CC」…`,
+            noise: false
+          }
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        question: `1. 想認識家鄉「淡水」的歷史「古蹟」，在搜尋欄輸入哪一種寫法最容易找到精準資料？`,
+        options: [
+          `只輸入「淡水」兩個字就好`,
+          `輸入「淡水 古蹟」，兩個關鍵字中間空一格`,
+          `輸入「淡水古蹟好吃好玩交通天氣」全部連在一起`
+        ],
+        correctIdx: 1,
+        explanation: `多個關鍵字中間「空一格」，能讓搜尋引擎聚焦同時符合「淡水」與「古蹟」的網頁，有效減少美食或天氣等雜訊。`
+      },
+      {
+        id: `q2`,
+        question: `2. 製作校外教學簡報時，想從網路找一張紅毛城照片放入報告，最正確的做法是？`,
+        options: [
+          `只要搜尋結果看得到就能直接右鍵下載，不用管來源`,
+          `按「好手氣」開啟第一個網站抓圖`,
+          `點選圖片搜尋的「工具 → 使用權限」，挑選可合法利用的圖片並註明出處`
+        ],
+        correctIdx: 2,
+        explanation: `網路圖片多有著作權，透過「工具 → 使用權限」篩選可授權使用的圖片並標註來源，是最重要的網路版權素養。`
+      },
+      {
+        id: `q3`,
+        question: `3. 想確認淡水古蹟博物館「這週末有沒有最新特展活動」，該使用搜尋工具的哪項篩選？`,
+        options: [
+          `限定「台灣 / 中文 / 過去 1 週」`,
+          `限定圖片顏色為粉色`,
+          `不用篩選，看三年前的部落格遊記即可`
+        ],
+        correctIdx: 0,
+        explanation: `查詢即時活動與最新資訊時，利用「工具」限定地區、語言與「過去 1 週」發佈日期，才能避免誤信過期公告。`
+      },
+      {
+        id: `q4`,
+        question: `4. 如果家中長輩想玩桌遊動腦、小朋友識字量還不多想聽故事或學外語，去圖書館可以優先利用哪些資源？`,
+        options: [
+          `只能借純文字的厚重紙本百科全書`,
+          `立體資源區的桌遊／玩具，以及視聽媒體區的 CD、VCD、DVD 或有聲繪本`,
+          `圖書館裡完全沒有這類資源，必須自己買`
+        ],
+        correctIdx: 1,
+        explanation: `現代圖書館提供包含立體資源（桌遊、地圖、地球儀）與視聽媒體（CD/DVD 外語與聲音教材）等六大類資源，滿足各年齡層需求。`
+      }
+    ];
+
+    let appState = {
+      activeResourceFilter: `all`,
+      checkedScavenger: [],
+      activeClassifierFn: `loc`,
+      activeStrategy: `single`,
+      practiceAnswers: {},
+      quizAnswers: {}
+    };
+
+    function updateGlobalProgressTag() {
+      const tag = document.getElementById(`global-progress-tag`);
+      if (!tag) return;
+      const scavDone = appState.checkedScavenger.length;
+      const quizDone = Object.keys(appState.quizAnswers).length;
+      const quizCorrect = QUIZ_QUESTIONS.filter(q => appState.quizAnswers[q.id] === q.correctIdx).length;
+      tag.textContent = `學習進度：館藏探索 ${scavDone}/${SCAVENGER_ITEMS.length}｜素養測驗 ${quizCorrect}/${QUIZ_QUESTIONS.length}（已作答 ${quizDone} 題）`;
+    }
+
+    async function saveAppState() {
+      updateGlobalProgressTag();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silently ignore in preview if host denies */
+        }
+      }
+    }
+
+    function renderResourceCards() {
+      const grid = document.getElementById(`resource-cards-grid`);
+      if (!grid) return;
+      const list = appState.activeResourceFilter === `all`
+        ? RESOURCE_DATA
+        : RESOURCE_DATA.filter(item => item.cat === appState.activeResourceFilter);
+
+      grid.innerHTML = list.map(item => `
+        <article class="resource-card">
+          <div class="resource-card-header">
+            <span class="resource-title">${item.title}</span>
+            <span class="resource-tag">${item.tag}</span>
+          </div>
+          <p class="resource-meta"><strong>適合對象：</strong>${item.audience}</p>
+          <ul class="resource-items">
+            ${item.items.map(li => `<li>${li}</li>`).join(``)}
+          </ul>
+        </article>
+      `).join(``);
+    }
+
+    function filterResources(cat) {
+      appState.activeResourceFilter = cat;
+      const ids = [`all`, `space`, `print`, `digital`, `av`, `3d`, `still`];
+      ids.forEach(id => {
+        const btn = document.getElementById(`filter-${id}`);
+        if (!btn) return;
+        if (id === cat) {
+          btn.className = `button button--active-filter`;
+        } else {
+          btn.className = `button button--secondary`;
+        }
+      });
+      renderResourceCards();
+      saveAppState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`scavenger-checklist`);
+      const counter = document.getElementById(`checklist-counter`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      if (!container) return;
+
+      container.innerHTML = SCAVENGER_ITEMS.map(item => {
+        const checked = appState.checkedScavenger.includes(item.id);
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${checked ? `checked` : ``} onchange="toggleScavengerItem('${item.id}')">
+            <span class="check-item-label">${item.label}</span>
+          </label>
+        `;
+      }).join(``);
+
+      const count = appState.checkedScavenger.length;
+      if (counter) counter.textContent = `已找到 ${count} / ${SCAVENGER_ITEMS.length} 項`;
+      if (bar) bar.style.width = `${Math.round((count / SCAVENGER_ITEMS.length) * 100)}%`;
+    }
+
+    function toggleScavengerItem(itemId) {
+      const idx = appState.checkedScavenger.indexOf(itemId);
+      if (idx === -1) {
+        appState.checkedScavenger.push(itemId);
+      } else {
+        appState.checkedScavenger.splice(idx, 1);
+      }
+      renderChecklist();
+      saveAppState();
+    }
+
+    function renderClassifierFunctions() {
+      const listEl = document.getElementById(`classifier-fn-list`);
+      const detailEl = document.getElementById(`classifier-fn-detail`);
+      if (!listEl || !detailEl) return;
+
+      listEl.innerHTML = CLASSIFIER_FNS.map(fn => {
+        const active = fn.id === appState.activeClassifierFn;
+        return `
+          <button type="button" class="fn-btn ${active ? `is-active` : ``}" onclick="selectClassifierFn('${fn.id}')">
+            <span>${fn.name}</span>
+            <span aria-hidden="true">${active ? `目前檢視` : `查看`}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = CLASSIFIER_FNS.find(f => f.id === appState.activeClassifierFn) || CLASSIFIER_FNS[0];
+      detailEl.innerHTML = `
+        <div>
+          <span class="resource-tag">分類法核心功能</span>
+          <h3 style="margin-top: var(--space-sm); color: var(--primary);">${current.name}</h3>
+          <p style="margin-top: var(--space-xs);">${current.summary}</p>
+        </div>
+        <div class="compare-dual">
+          <div class="compare-pane">
+            <div class="compare-pane-title">在實體圖書館如何幫你</div>
+            <p class="caption-text" style="color: var(--on-surface);">${current.libraryUse}</p>
+          </div>
+          <div class="compare-pane">
+            <div class="compare-pane-title">在網路與目錄如何幫你</div>
+            <p class="caption-text" style="color: var(--on-surface);">${current.webUse}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectClassifierFn(fnId) {
+      appState.activeClassifierFn = fnId;
+      renderClassifierFunctions();
+      saveAppState();
+    }
+
+    function renderSearchSimulator() {
+      const data = SEARCH_STRATEGIES[appState.activeStrategy] || SEARCH_STRATEGIES.single;
+      const qInput = document.getElementById(`sim-query-input`);
+      const tSelect = document.getElementById(`sim-tool-select`);
+      const noteEl = document.getElementById(`sim-strategy-note`);
+      const feedEl = document.getElementById(`sim-results-feed`);
+      const cTitle = document.getElementById(`chart-panel-title`);
+      const cCap = document.getElementById(`chart-panel-caption`);
+
+      if (qInput) qInput.value = data.query;
+      if (tSelect) tSelect.value = data.tool;
+      if (noteEl) noteEl.textContent = data.note;
+      if (cTitle) cTitle.textContent = data.chartTitle;
+      if (cCap) cCap.textContent = data.chartCaption;
+
+      if (feedEl) {
+        feedEl.innerHTML = data.results.map(r => `
+          <article class="sim-result ${r.noise ? `sim-result--noise` : ``}">
+            <div class="sim-url">${r.url}</div>
+            <div class="sim-title">${r.title}</div>
+            <p class="sim-snippet">${r.snippet}</p>
+          </article>
+        `).join(``);
+      }
+
+      const btnMap = { single: `strat-1`, multi: `strat-2`, tools: `strat-3`, license: `strat-3` };
+      [`strat-1`, `strat-2`, `strat-3`].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = btnMap[appState.activeStrategy] === id
+          ? `button button--active-filter`
+          : `button button--secondary`;
+      });
+    }
+
+    function setSearchStrategy(key) {
+      appState.activeStrategy = key;
+      renderSearchSimulator();
+      saveAppState();
+    }
+
+    function onToolFilterChange(val) {
+      if (val === `none`) {
+        appState.activeStrategy = `multi`;
+      } else if (val === `recent`) {
+        appState.activeStrategy = `tools`;
+      } else if (val === `license`) {
+        appState.activeStrategy = `license`;
+      }
+      renderSearchSimulator();
+      saveAppState();
+    }
+
+    function checkPractice(key, choiceIdx) {
+      appState.practiceAnswers[key] = choiceIdx;
+      renderPracticeFeedback(key, choiceIdx);
+      saveAppState();
+    }
+
+    function renderPracticeFeedback(key, choiceIdx) {
+      const fb = document.getElementById(`practice-fb-${key}`);
+      if (!fb) return;
+
+      const config = {
+        a: {
+          correct: 1,
+          okMsg: `答對了！「獵戶座 故事」中間空一格能精準找出神話與科學介紹，搭配圖片「使用權限」篩選就能安心放入簡報。`,
+          errMsg: `再想想看：只打「星座」範圍太廣，不空格則會讓搜尋引擎無法拆解兩個詞彙。建議輸入「獵戶座 故事」並留意圖片授權！`
+        },
+        b: {
+          correct: 0,
+          okMsg: `答對了！遇到叫不出名字的動植物，「以圖找圖」是最快的辨識起點，之後再到圖書館對照生物圖鑑就萬無一失。`,
+          errMsg: `再想想看：不知道鳥名時用文字大海撈針很耗時，可以改用搜尋引擎的「以圖找圖」上傳照片比對！`
+        }
+      };
+
+      const item = config[key];
+      if (!item) return;
+      const isRight = choiceIdx === item.correct;
+      fb.textContent = isRight ? item.okMsg : item.errMsg;
+      fb.className = `feedback-box is-visible ${isRight ? `is-correct` : `is-wrong`}`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreTag = document.getElementById(`quiz-score-tag`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const chosen = appState.quizAnswers[q.id];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === q.correctIdx;
+
+        return `
+          <div class="quiz-card">
+            <div class="quiz-q-title">${q.question}</div>
+            <div class="quiz-options">
+              ${q.options.map((opt, idx) => {
+                let cls = `quiz-option-btn`;
+                if (answered && idx === chosen) {
+                  cls += idx === q.correctIdx ? ` is-selected-correct` : ` is-selected-wrong`;
+                } else if (answered && idx === q.correctIdx) {
+                  cls += ` is-selected-correct`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">
+                    <span>${String.fromCharCode(65 + idx)}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="feedback-box ${answered ? `is-visible ${isCorrect ? `is-correct` : `is-wrong`}` : ``}">
+              ${answered ? (isCorrect ? `正確！` : `再確認一下：`) + q.explanation : ``}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const correctCount = QUIZ_QUESTIONS.filter(q => appState.quizAnswers[q.id] === q.correctIdx).length;
+      if (scoreTag) scoreTag.textContent = `目前得分：${correctCount} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設學習進度`;
+      appState = {
+        activeResourceFilter: `all`,
+        checkedScavenger: [],
+        activeClassifierFn: `loc`,
+        activeStrategy: `single`,
+        practiceAnswers: {},
+        quizAnswers: {}
+      };
+      filterResources(`all`);
+      renderChecklist();
+      renderClassifierFunctions();
+      renderSearchSimulator();
+      [`a`, `b`].forEach(k => {
+        const fb = document.getElementById(`practice-fb-${k}`);
+        if (fb) fb.className = `feedback-box`;
+      });
+      renderQuiz();
+      saveAppState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          /* Ignore state restore error and use defaults */
+        }
+      }
+
+      filterResources(appState.activeResourceFilter || `all`);
+      renderChecklist();
+      renderClassifierFunctions();
+      renderSearchSimulator();
+      Object.keys(appState.practiceAnswers || {}).forEach(k => {
+        renderPracticeFeedback(k, appState.practiceAnswers[k]);
+      });
+      renderQuiz();
+      updateGlobalProgressTag();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
